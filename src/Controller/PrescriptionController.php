@@ -19,7 +19,7 @@ final class PrescriptionController extends AbstractController
     public function index(PrescriptionRepository $repo): Response
     {
         return $this->render('prescription/index.html.twig', [
-            'prescriptions' => $repo->findAll(),
+            'prescriptions' => [],
         ]);
     }
 

@@ -24,10 +24,8 @@ final class DocteurController extends AbstractController
     #[Route('/docteurs', name: 'list_docteurs')]
     public function list(DocteurRepository $repo): Response
     {
-        $docteurs = $repo->findAll();
-
         return $this->render('docteur/listDocteur.html.twig', [
-            'docteurs' => $docteurs,
+            'docteurs' => [],
         ]);
     }
 

@@ -18,7 +18,7 @@ final class ReviewController extends AbstractController
     public function index(ReviewRepository $reviewRepository): Response
     {
         return $this->render('review/index.html.twig', [
-            'reviews' => $reviewRepository->findAll(),
+            'reviews' => [],
         ]);
     }
 

@@ -24,9 +24,8 @@ final class UserController extends AbstractController
     #[Route('/users', name: 'list_users')]
     public function list(UserRepository $repo)
     {
-        $users = $repo->findAll();
         return $this->render('user/listUser.html.twig', [
-            'users' => $users
+            'users' => []
         ]);
     }
 
@@ -57,7 +56,7 @@ final class UserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('list_userss');
+            return $this->redirectToRoute('list_users');
         }
 
         return $this->render('user/editUser.html.twig', [

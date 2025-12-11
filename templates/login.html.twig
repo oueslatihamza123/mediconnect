@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - MediConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+        }
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .login-left h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .login-left p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .login-right {
+            flex: 1;
+            padding: 60px 40px;
+        }
+        .login-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .login-subtitle {
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            font-size: 1rem;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .user-type-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .user-type-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .user-type-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        .user-type-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .user-type-btn i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+        }
+        .register-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-left">
+        <div>
+            <i class="fas fa-hospital fa-4x mb-4"></i>
+            <h1>MediConnect</h1>
+            <p>Votre plateforme de gestion hospitalière complète</p>
+            <p class="mt-4">✓ Gestion des infirmiers<br>
+                ✓ Gestion des docteurs<br>
+                ✓ Gestion des patients<br>
+                ✓ Rendez-vous en ligne</p>
+        </div>
+    </div>
+    <div class="login-right">
+        <div class="login-title">Connexion</div>
+        <div class="login-subtitle">Choisissez votre type de compte</div>
+
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        <form method="post" action="{{ path('app_login_check') }}">
+            <div class="user-type-selector">
+                <div class="user-type-btn active" onclick="selectUserType('nurse', this)">
+                    <i class="fas fa-user-nurse"></i>
+                    <div>Infirmier</div>
+                </div>
+                <div class="user-type-btn" onclick="selectUserType('doctor', this)">
+                    <i class="fas fa-user-md"></i>
+                    <div>Docteur</div>
+                </div>
+                <div class="user-type-btn" onclick="selectUserType('patient', this)">
+                    <i class="fas fa-user-injured"></i>
+                    <div>Patient</div>
+                </div>
+            </div>
+
+            <input type="hidden" name="user_type" id="user_type" value="nurse">
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="votre@email.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mot de passe</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-login">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </button>
+        </form>
+
+        <div class="register-link">
+            Pas encore de compte ? <a href="{{ path('app_register') }}">S'inscrire</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectUserType(type, element) {
+        document.querySelectorAll('.user-type-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        element.classList.add('active');
+        document.getElementById('user_type').value = type;
+    }
+</script>
+</body>
+</html>

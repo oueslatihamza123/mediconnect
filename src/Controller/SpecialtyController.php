@@ -18,7 +18,7 @@ final class SpecialtyController extends AbstractController
     public function index(SpecialtyRepository $specialtyRepository): Response
     {
         return $this->render('specialty/index.html.twig', [
-            'specialties' => $specialtyRepository->findAll(),
+            'specialties' => [],
         ]);
     }
 
